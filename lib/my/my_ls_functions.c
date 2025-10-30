@@ -69,7 +69,6 @@ static void lsl_flag(void)
         print_permissions(fileStat.st_mode);
         my_printf(" %s\n", dirp->d_name);
     }
-
     closedir(dp);
 }
 
@@ -99,7 +98,6 @@ static const struct arg_list1 s1[3] = {
     {"a", lsa_flag},
     {"NULL"},
 };
-
 static void ls_flag(char *str, int *deca)
 {
     for (int i = 0; str[i] != '\0'; i++) {
