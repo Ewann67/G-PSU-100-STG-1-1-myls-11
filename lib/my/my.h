@@ -92,4 +92,5 @@ int nb_to_left(const char *str, va_list arg);
 int show_tag(const char *str, va_list args, int i);
 int my_isalpha(char arg);
 char **my_str_to_word_array(char const *str);
+
 #endif

@@ -74,6 +74,7 @@ SRC	=	my_compute_power_rec.c	\
 		show_tag.c	\
 		my_isalpha.c	\
 		my_str_to_word_array.c	\
+		my_ls_functions.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -82,6 +83,7 @@ all: exe
 exe: $(OBJ)
 	ar rc libmy.a $(OBJ)
 	cp my.h ../../include/
+	cp my_ls.h ../../include/
 
 $(OBJ): $(SRC)
 	epiclang -c $(SRC)
