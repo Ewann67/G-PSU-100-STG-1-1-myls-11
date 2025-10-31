@@ -93,6 +93,7 @@ int show_tag(const char *str, va_list args, int i);
 int my_isalpha(char arg);
 char **my_str_to_word_array(char const *str);
 int my_str_in_ascii(char *str);
-char *my_strncpy_nbr(char *dest, char const *src, int n);
+char *my_strncpy_nbr(char const *src, int n);
+char *my_ctime(double nbr);
 
 #endif

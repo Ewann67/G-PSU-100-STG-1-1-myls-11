@@ -1,0 +1,114 @@
+/*
+** EPITECH PROJECT, 2025
+** ctime
+** File description:
+** ctime
+*/
+
+#include "my.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+static const int days_in_month[12] = {
+    31, 28, 31, 30, 31, 30,
+    31, 31, 30, 31, 30, 31
+};
+
+static const int days_in_month_leap[12] = {
+    31, 29, 31, 30, 31, 30,
+    31, 31, 30, 31, 30, 31
+};
+
+static const int days_in_year[4] = {
+    365, 365, 365, 366
+};
+
+static int check_century_leap(double tmp)
+{
+    if ((tmp / 100) - (int)(tmp / 100) == 0) {
+        if ((tmp / 400) - (int)(tmp / 400) == 0)
+            return 1;
+        else
+            return 0;
+    }
+    return 1;
+}
+
+static int bissextile_detector(int years)
+{
+    double tmp = years;
+
+    if ((tmp / 4) - (int)(tmp / 4) == 0) {
+        return check_century_leap(tmp);
+    }
+    return 0;
+}
+
+static int second_left_in_day(int nbr)
+{
+    return (int)(nbr % 86400);
+}
+
+static int calculate_month(long int *nbr_day, int years)
+{
+    int mounth = 0;
+
+    if (bissextile_detector(years) == 1) {
+        while (*nbr_day >= days_in_month_leap[mounth]) {
+            *nbr_day -= days_in_month_leap[mounth];
+            mounth += 1;
+        }
+    } else {
+        while (*nbr_day >= days_in_month[mounth]) {
+            *nbr_day -= days_in_month[mounth];
+            mounth += 1;
+        }
+    }
+    return mounth;
+}
+
+static char *format_date(int mounth, long int nbr_day, int hours, int minutes)
+{
+    char *date = malloc(sizeof(char) * 50);
+    const char *months[12] = {
+        "jan.", "feb.", "mar.", "apr.", "may", "jun.",
+        "jul.", "aug.", "sep.", "oct.", "nov.", "dec."
+    };
+
+    date[0] = '\0';
+    date = my_strcat(date, months[mounth]);
+    date = my_strcat(date, "  ");
+    date = my_strcat(date, int_to_string(nbr_day + 1));
+    date = my_strcat(date, " ");
+    date = my_strcat(date, int_to_string(hours + 1));
+    date = my_strcat(date, ":");
+    if (minutes < 10) {
+        date = my_strcat(date, "0");
+    }
+    date = my_strcat(date, int_to_string(minutes));
+    date[my_strlen(date)] = '\0';
+    return date;
+}
+
+char *my_ctime(double nbr)
+{
+    char *date;
+    long int nbr_day = nbr / 86400;
+    int seconds = second_left_in_day(nbr);
+    int hours = seconds / 3600;
+    int minutes = (seconds % 3600) / 60;
+    int years = 1970;
+    int mounth = 0;
+    int days_in_current_year = 0;
+
+    while (1) {
+        days_in_current_year = (bissextile_detector(years) == 1) ? 366 : 365;
+        if (nbr_day < days_in_current_year)
+            break;
+        nbr_day -= days_in_current_year;
+        years++;
+    }
+    mounth = calculate_month(&nbr_day, years);
+    date = format_date(mounth, nbr_day, hours, minutes);
+    return date;
+}

@@ -58,10 +58,10 @@ static void print_long_entry(const char *name, const struct stat *st)
 
     print_permissions(st->st_mode);
     my_printf(" %d", st->st_nlink);
-    my_printf(" %d", st->st_size);
-    my_printf(" %d", st->st_mtime);
     my_printf(" %s %s", pwd ? pwd->pw_name : "unknown",
         grp ? grp->gr_name : "unknown");
+    my_printf(" %d", st->st_size);
+    my_printf(" %s", my_ctime(st->st_mtime));
     my_printf(" %s\n", name);
 }
 
@@ -71,10 +71,8 @@ static void lsl_flag(void)
     struct dirent *dirp;
     struct stat fileStat;
 
-    if (dp == NULL) {
-        perror("opendir");
+    if (dp == NULL)
         return;
-    }
     while (1) {
         dirp = readdir(dp);
         if (dirp == NULL)
@@ -115,8 +113,10 @@ static const struct arg_list1 s1[2] = {
 };
 static void ls_flag(char *str, int *deca)
 {
+    char *tmp = my_strncpy_nbr(str, 1);
+
     for (int i = 0; str[i] != '\0'; i++) {
-        if (s1[*deca].arg == (int)str[i])
+        if (s1[*deca].arg == my_str_in_ascii(tmp))
             s1[*deca].pf();
     }
     if (*deca > 1)
