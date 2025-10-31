@@ -75,6 +75,8 @@ SRC	=	my_compute_power_rec.c	\
 		my_isalpha.c	\
 		my_str_to_word_array.c	\
 		my_ls_functions.c	\
+		my_str_in_ascii.c	\
+		my_strncpy_nbr.c	\
 
 OBJ	=	$(SRC:.c=.o)
 

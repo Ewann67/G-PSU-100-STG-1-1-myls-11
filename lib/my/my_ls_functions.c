@@ -5,6 +5,9 @@
 ** ls functions
 */
 
+#include <time.h>
+#include <pwd.h>
+#include <grp.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
@@ -48,6 +51,20 @@ static void print_permissions(mode_t mode)
     my_putchar((mode & S_IXOTH) ? 'x' : '-');
 }
 
+static void print_long_entry(const char *name, const struct stat *st)
+{
+    struct passwd *pwd = getpwuid(st->st_uid);
+    struct group *grp = getgrgid(st->st_gid);
+
+    print_permissions(st->st_mode);
+    my_printf(" %d", st->st_nlink);
+    my_printf(" %d", st->st_size);
+    my_printf(" %d", st->st_mtime);
+    my_printf(" %s %s", pwd ? pwd->pw_name : "unknown",
+        grp ? grp->gr_name : "unknown");
+    my_printf(" %s\n", name);
+}
+
 static void lsl_flag(void)
 {
     DIR *dp = opendir(".");
@@ -66,8 +83,7 @@ static void lsl_flag(void)
             continue;
         if (stat(dirp->d_name, &fileStat) == -1)
             continue;
-        print_permissions(fileStat.st_mode);
-        my_printf(" %s\n", dirp->d_name);
+        print_long_entry(dirp->d_name, &fileStat);
     }
     closedir(dp);
 }
@@ -90,18 +106,17 @@ void empty_ls(void)
 
 struct arg_list1
 {
-    char *arg;
+    int arg;
     void (*pf)(void);
 };
-static const struct arg_list1 s1[3] = {
-    {"l", lsl_flag},
-    {"a", lsa_flag},
-    {"NULL"},
+static const struct arg_list1 s1[2] = {
+    {108, lsl_flag},
+    {97, lsa_flag},
 };
 static void ls_flag(char *str, int *deca)
 {
     for (int i = 0; str[i] != '\0'; i++) {
-        if (s1[*deca].arg[0] == str[i])
+        if (s1[*deca].arg == (int)str[i])
             s1[*deca].pf();
     }
     if (*deca > 1)
@@ -115,6 +130,10 @@ static void print_by_file(char *str)
     DIR *dp = opendir(str);
     struct dirent *dirp;
 
+    if (dp == NULL) {
+        perror("opendir");
+        return;
+    }
     while (1) {
         dirp = readdir(dp);
         if (dirp == NULL)
