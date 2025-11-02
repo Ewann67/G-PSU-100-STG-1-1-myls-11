@@ -22,7 +22,6 @@ clean:
 
 fclean: clean
 	rm -f $(NAME)
-	rm -f $(TEST)
 	$(MAKE) -C lib/my/ fclean
 
 re: fclean all
