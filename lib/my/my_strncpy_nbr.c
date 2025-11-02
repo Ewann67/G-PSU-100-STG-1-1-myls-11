@@ -14,9 +14,9 @@ char *my_strncpy_nbr(char const *src, int n)
 
     if (dest == NULL)
         return NULL;
-    dest[my_strlen(src) - n] = '\0';
     for (int i = 0; src[i + n] != '\0'; i++) {
         dest[i] = src[i + n];
     }
+    dest[my_strlen(src) - n] = '\0';
     return dest;
 }

@@ -21,13 +21,13 @@
 static void lsa_flag(void)
 {
     DIR *dp = opendir(".");
-    struct dirent *dirp;
+    struct dirent *dirp = readdir(dp);
 
-    while (1) {
-        dirp = readdir(dp);
-        if (dirp == NULL)
-            break;
+    if (dp == NULL)
+        return;
+    while (dirp != NULL) {
         my_printf("%s\n", dirp->d_name);
+        dirp = readdir(dp);
     }
     closedir(dp);
 }
@@ -65,6 +65,29 @@ static void print_long_entry(const char *name, const struct stat *st)
     my_printf(" %s\n", name);
 }
 
+static int total_size_block(void)
+{
+    DIR *dp = opendir(".");
+    struct dirent *dirp;
+    struct stat fileStat;
+    int cmpt = 0;
+
+    if (dp == NULL)
+        return 84;
+    while (1) {
+        dirp = readdir(dp);
+        if (dirp == NULL)
+            break;
+        if (dirp->d_name[0] == '.')
+            continue;
+        if (stat(dirp->d_name, &fileStat) == -1)
+            continue;
+        cmpt += fileStat.st_blocks;
+    }
+    closedir(dp);
+    return cmpt;
+}
+
 static void lsl_flag(void)
 {
     DIR *dp = opendir(".");
@@ -73,6 +96,7 @@ static void lsl_flag(void)
 
     if (dp == NULL)
         return;
+    my_printf("total %d\n", total_size_block() / 2);
     while (1) {
         dirp = readdir(dp);
         if (dirp == NULL)
@@ -115,12 +139,14 @@ static void ls_flag(char *str, int *deca)
 {
     char *tmp = my_strncpy_nbr(str, 1);
 
-    for (int i = 0; str[i] != '\0'; i++) {
-        if (s1[*deca].arg == my_str_in_ascii(tmp))
-            s1[*deca].pf();
-    }
     if (*deca > 1)
         return;
+    if (s1[*deca].arg == my_str_in_ascii(tmp)) {
+        s1[*deca].pf();
+        *deca = 2;
+        return;
+    }
+    free(tmp);
     *deca += 1;
     ls_flag(str, deca);
 }
