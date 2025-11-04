@@ -59,7 +59,24 @@ void empty_ls(void)
             break;
         if (dirp->d_name[0] == '.')
             continue;
-        my_printf("%s\n", dirp->d_name);
+        my_printf("%s ", dirp->d_name);
+    }
+    my_putchar('\n');
+    closedir(dp);
+}
+
+void empty_ls2(void)
+{
+    DIR *dp = opendir(".");
+    struct dirent *dirp;
+
+    while (1) {
+        dirp = readdir(dp);
+        if (dirp == NULL)
+            break;
+        if (dirp->d_name[0] == '.')
+            continue;
+        my_printf("%s ", dirp->d_name);
     }
     closedir(dp);
 }
@@ -79,7 +96,8 @@ void print_by_file(char *str)
             break;
         if (dirp->d_name[0] == '.')
             continue;
-        my_printf("%s\n", dirp->d_name);
+        my_printf("%s ", dirp->d_name);
     }
+    my_putchar('\n');
     closedir(dp);
 }

@@ -1,28 +1,59 @@
 /*
 ** EPITECH PROJECT, 2025
-** ctime
+** utils
 ** File description:
-** ctime
+** Miscellaneous utility functions
 */
 
-#include "my.h"
 #include <stdlib.h>
-#include <stdio.h>
+#include "my.h"
+
+void my_swap(int *a, int *b)
+{
+    int temp = *a;
+
+    *a = *b;
+    *b = temp;
+}
+
+static int max_lencmpt(char *s1, char *s2)
+{
+    if (my_strlen(s1) > my_strlen(s2))
+        return my_strlen(s1);
+    else
+        return my_strlen(s2);
+}
+
+char **my_put_in_alphabet(char **argv)
+{
+    int len = 0;
+    char *tmp;
+    int max_len;
+    int swap = 0;
+
+    for (; argv[len] != NULL; len++);
+    for (int i = 0; i < len && argv[i + 1] != NULL; i++){
+        max_len = max_lencmpt(argv[i], argv[i + 1]);
+        if (my_strncmp2(argv[i], argv[i + 1], max_len) > 0){
+            tmp = argv[i];
+            argv[i] = argv[i + 1];
+            argv[i + 1] = tmp;
+            swap = 1;
+        }
+    }
+    if (swap == 1)
+        my_put_in_alphabet(argv);
+    return argv;
+}
 
 static const int days_in_month[12] = {
     31, 28, 31, 30, 31, 30,
     31, 31, 30, 31, 30, 31
 };
-
 static const int days_in_month_leap[12] = {
     31, 29, 31, 30, 31, 30,
     31, 31, 30, 31, 30, 31
 };
-
-static const int days_in_year[4] = {
-    365, 365, 365, 366
-};
-
 static int check_century_leap(double tmp)
 {
     if ((tmp / 100) - (int)(tmp / 100) == 0) {

@@ -5,11 +5,12 @@
 ** ls helper functions
 */
 
+#include <stdio.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include "my.h"
+#include "../include/my.h"
 #include "my_ls.h"
 
 char *build_path(const char *dir, const char *name)

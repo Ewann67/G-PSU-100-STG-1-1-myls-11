@@ -5,17 +5,30 @@
 ## day12
 ##
 
-SRC =	my_ls.c
+SRC =	my_ls.c	\
+	src/ls_args.c	\
+	src/ls_display.c	\
+	src/ls_flags.c	\
+	src/ls_helpers.c	\
+	src/ls_flags2.c	\
 
-OBJ =	$(SRC:.c=.o)
+OBJ =	my_ls.o	\
+	ls_args.o	\
+	ls_display.o	\
+	ls_flags.o	\
+	ls_helpers.o	\
+	ls_flags2.o	\
 
 NAME =	my_ls
 
-all: $(OBJ) library
-	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a
+all: library $(OBJ)
+	epiclang -o $(NAME) $(OBJ) lib/my/libmy.a -Iinclude
 
 library:
 	$(MAKE) -C lib/my/ all
+
+$(OBJ): $(SRC)
+	epiclang -c $(SRC) -Iinclude
 
 clean:
 	rm -f $(OBJ)
