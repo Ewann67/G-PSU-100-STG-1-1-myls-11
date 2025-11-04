@@ -1,0 +1,85 @@
+/*
+** EPITECH PROJECT, 2025
+** ls
+** File description:
+** ls display functions
+*/
+
+#include <time.h>
+#include <pwd.h>
+#include <grp.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <stdio.h>
+#include "my.h"
+#include "my_ls.h"
+
+void print_permissions(mode_t mode)
+{
+    if (S_ISDIR(mode))
+        my_putchar('d');
+    else if (S_ISLNK(mode))
+        my_putchar('l');
+    else
+        my_putchar('-');
+    my_putchar((mode & S_IRUSR) ? 'r' : '-');
+    my_putchar((mode & S_IWUSR) ? 'w' : '-');
+    my_putchar((mode & S_IXUSR) ? 'x' : '-');
+    my_putchar((mode & S_IRGRP) ? 'r' : '-');
+    my_putchar((mode & S_IWGRP) ? 'w' : '-');
+    my_putchar((mode & S_IXGRP) ? 'x' : '-');
+    my_putchar((mode & S_IROTH) ? 'r' : '-');
+    my_putchar((mode & S_IWOTH) ? 'w' : '-');
+    my_putchar((mode & S_IXOTH) ? 'x' : '-');
+}
+
+void print_long_entry(const char *name, const struct stat *st)
+{
+    struct passwd *pwd = getpwuid(st->st_uid);
+    struct group *grp = getgrgid(st->st_gid);
+
+    print_permissions(st->st_mode);
+    my_printf(" %d", st->st_nlink);
+    my_printf(" %s %s", pwd ? pwd->pw_name : "unknown",
+        grp ? grp->gr_name : "unknown");
+    my_printf(" %d", st->st_size);
+    my_printf(" %s", my_ctime(st->st_mtime));
+    my_printf(" %s\n", name);
+}
+
+void empty_ls(void)
+{
+    DIR *dp = opendir(".");
+    struct dirent *dirp;
+
+    while (1) {
+        dirp = readdir(dp);
+        if (dirp == NULL)
+            break;
+        if (dirp->d_name[0] == '.')
+            continue;
+        my_printf("%s\n", dirp->d_name);
+    }
+    closedir(dp);
+}
+
+void print_by_file(char *str)
+{
+    DIR *dp = opendir(str);
+    struct dirent *dirp;
+
+    if (dp == NULL) {
+        perror("opendir");
+        return;
+    }
+    while (1) {
+        dirp = readdir(dp);
+        if (dirp == NULL)
+            break;
+        if (dirp->d_name[0] == '.')
+            continue;
+        my_printf("%s\n", dirp->d_name);
+    }
+    closedir(dp);
+}

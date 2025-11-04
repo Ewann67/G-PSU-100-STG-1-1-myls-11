@@ -31,6 +31,7 @@ SRC	=	my_compute_power_rec.c	\
 		my_strlowcase.c	\
 		my_strncat.c	\
 		my_strncmp.c	\
+		my_strncmp2.c	\
 		my_strncpy.c	\
 		my_strstr.c	\
 		my_strupcase.c	\
@@ -73,13 +74,17 @@ SRC	=	my_compute_power_rec.c	\
 		nb_to_left.c	\
 		show_tag.c	\
 		my_isalpha.c	\
-	my_str_to_word_array.c	\
-	my_ls_functions.c	\
-	my_str_in_ascii.c	\
-	my_strncpy_nbr.c	\
-	my_ctime.c	\
+		my_str_to_word_array.c	\
+		ls_helpers.c	\
+		ls_display.c	\
+		ls_flags.c	\
+		ls_args.c	\
+		my_str_in_ascii.c	\
+		my_strncpy_nbr.c	\
+		my_ctime.c	\
 
 OBJ	=	$(SRC:.c=.o)
+
 all: exe
 
 exe: $(OBJ)

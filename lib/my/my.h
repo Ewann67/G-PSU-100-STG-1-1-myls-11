@@ -38,6 +38,7 @@ char *my_revstr(char *str);
 char *my_strstr(char *str, char const *to_find);
 int my_strcmp(char const *s1, char const *s2);
 int my_strncmp(char const *s1, char const *s2, int n);
+int my_strncmp2(char const *s1, char const *s2, int n);
 char *my_strupcase(char *str);
 char *my_strlowcase(char *str);
 char *my_strcapitalize(char *str);
