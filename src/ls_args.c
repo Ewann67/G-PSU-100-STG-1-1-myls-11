@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include "my.h"
 #include "my_ls.h"
+#include <stdlib.h>
 
 static int find_flag_position(char **str)
 {
@@ -77,20 +78,59 @@ static void print_directory_no_flag(char **str, int i, int len, int mode)
         my_putchar('\n');
 }
 
+static void copy_flag_chars(char *src, char *flag, int *deca)
+{
+    for (int j = 1; src[j] != '\0'; j++){
+        if (*deca >= 5)
+            break;
+        flag[*deca] = src[j];
+        *deca += 1;
+    }
+}
+
+static char *multiple_flags(char **str, int posflag)
+{
+    int deca = 1;
+    char *flag = malloc(sizeof(char) * 6);
+
+    flag[0] = '-';
+    flag[5] = '\0';
+    for (int i = 1; str[i] != NULL; i++) {
+        if (str[i][0] == '-') {
+            copy_flag_chars(str[i], flag, &deca);
+        }
+    }
+    return flag;
+}
+
+static void process_without_flags(char **str, int len, int mode)
+{
+    for (int i = 1; str[i] != NULL; i++){
+        print_directory_no_flag(str, i, len, mode);
+    }
+}
+
 static int find_and_process_directory(char **str)
 {
-    int posflag = find_flag_position(str);
-    int mode = (posflag == -1) ? 1 : 0;
+    int mode = (find_flag_position(str) == -1) ? 1 : 0;
     int len = 0;
+    int nb_flag = 0;
+    int deca = 0;
 
-    for (; str[len] != NULL; len++);
-    if (mode == 1){
-        for (int i = 1; str[i] != NULL; i++){
-            print_directory_no_flag(str, i, len, mode);
-        }
+    for (int i = 0; str[i] != NULL; i++) {
+        if (str[i][0] == '-')
+            nb_flag++;
+    }
+    if (nb_flag > 1) {
+        ls_flag(multiple_flags(str, find_flag_position(str)), &deca, ".");
         return 1;
     }
-    process_with_flags(str, posflag, len, mode);
+    for (; str[len] != NULL; len++);
+    if (mode == 1){
+        process_without_flags(str, len, mode);
+        return 1;
+    }
+    process_with_flags(str, find_flag_position(str), len, mode);
     return 1;
 }
 

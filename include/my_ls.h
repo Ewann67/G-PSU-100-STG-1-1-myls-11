@@ -16,6 +16,7 @@ struct arg_list1 {
 };
 void lsa_flag(const char *dir);
 void lsl_flag(const char *dir);
+void lsa_flag(const char *dir);
 void lsra_flag(const char *dir);
 void ls_flag(char *str, int *deca, const char *dir);
 void empty_ls(void);
@@ -29,6 +30,8 @@ int is_directory(char *path);
 int process_directory_entry(const char *dir, const char *name,
     struct stat *fileStat);
 void arg_ls(char **str, int argc);
+void ls1_flag(const char *dir);
+void lsla_flag(const char *dir);
 void lsa_upflag(const char *dir);
 void lsr_flag(const char *dir);
 void lst_flag(const char *dir);

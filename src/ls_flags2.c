@@ -42,8 +42,7 @@ void directory_verif(const char *dir)
     if (dp == NULL)
         return;
     my_putchar('\n');
-    my_putchar('\n');
-    my_printf("%s:\n", dir);
+    my_printf("\n%s:\n", dir);
     while (1) {
         dirp = readdir(dp);
         if (dirp == NULL)

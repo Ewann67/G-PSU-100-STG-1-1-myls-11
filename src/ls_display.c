@@ -90,6 +90,16 @@ static void handle_file_or_error(char *str, struct stat *fileStat)
     }
 }
 
+static const struct arg_list1 s1[8] = {
+    {108, lsl_flag},
+    {97, lsa_flag},
+    {205, lsla_flag},
+    {49, ls1_flag},
+    {65, lsa_upflag},
+    {82, lsr_flag},
+    {179, lsra_flag},
+    {116, lst_flag}
+};
 void print_by_file(char *str)
 {
     DIR *dp = opendir(str);
