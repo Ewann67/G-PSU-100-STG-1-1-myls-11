@@ -73,7 +73,7 @@ char **read_directory(const char *dir)
         if (my_strcmp(dirp->d_name, ".") == 1
             || my_strcmp(dirp->d_name, "..") == 1)
             continue;
-        aalloc[cmpt] = dirp->d_name;
+        my_strcpy(aalloc[cmpt], dirp->d_name);
         cmpt++;
     }
     aalloc[cmpt] = NULL;
@@ -96,26 +96,31 @@ long int time_stat(const char *dir, const char *name)
     return fileStat.st_mtime;
 }
 
+static void swap_if_needed(char **argv, int i, const char *dir, int *swap)
+{
+    long int time1 = time_stat(dir, argv[i]);
+    long int time2 = time_stat(dir, argv[i + 1]);
+    char *tmp;
+
+    if (time1 < time2) {
+        tmp = argv[i];
+        argv[i] = argv[i + 1];
+        argv[i + 1] = tmp;
+        *swap = 1;
+    }
+}
+
 char **put_in_order(char **argv, const char *dir)
 {
     int len = 0;
-    char *tmp;
-    long int time1;
-    long int time2;
-    int swap = 0;
+    int swap = 1;
 
     for (; argv[len] != NULL; len++);
-    for (int i = 0; i < len && argv[i + 1] != NULL; i++) {
-        time1 = time_stat(dir, argv[i]);
-        time2 = time_stat(dir, argv[i + 1]);
-        if (time1 < time2) {
-            tmp = argv[i];
-            argv[i] = argv[i + 1];
-            argv[i + 1] = tmp;
-            swap = 1;
+    while (swap) {
+        swap = 0;
+        for (int i = 0; i < len - 1; i++) {
+            swap_if_needed(argv, i, dir, &swap);
         }
     }
-    if (swap == 1)
-        put_in_order(argv, dir);
     return argv;
 }
