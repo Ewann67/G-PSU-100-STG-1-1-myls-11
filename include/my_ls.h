@@ -16,18 +16,26 @@ struct arg_list1 {
 };
 void lsa_flag(const char *dir);
 void lsl_flag(const char *dir);
+void lsra_flag(const char *dir);
 void ls_flag(char *str, int *deca, const char *dir);
 void empty_ls(void);
-void empty_ls2(void);
+void empty_ls2(const char *str);
 void print_permissions(mode_t mode);
 void print_long_entry(const char *name, const struct stat *st);
 void print_by_file(char *str);
 char *build_path(const char *dir, const char *name);
 int is_directory_path(char *str);
+int is_directory(char *path);
 int process_directory_entry(const char *dir, const char *name,
     struct stat *fileStat);
 void arg_ls(char **str, int argc);
 void lsa_upflag(const char *dir);
 void lsr_flag(const char *dir);
+void lst_flag(const char *dir);
+int dirp_cmpt(const char *dir);
+char **dirp_alloc(const char *dir);
+char **read_directory(const char *dir);
+long int time_stat(const char *dir, const char *name);
+char **put_in_order(char **argv, const char *dir);
 
 #endif

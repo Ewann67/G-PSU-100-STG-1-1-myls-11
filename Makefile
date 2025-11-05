@@ -11,6 +11,7 @@ SRC =	my_ls.c	\
 	src/ls_flags.c	\
 	src/ls_helpers.c	\
 	src/ls_flags2.c	\
+	src/ls_sort.c	\
 
 OBJ =	my_ls.o	\
 	ls_args.o	\
@@ -18,6 +19,7 @@ OBJ =	my_ls.o	\
 	ls_flags.o	\
 	ls_helpers.o	\
 	ls_flags2.o	\
+	ls_sort.o	\
 
 NAME =	my_ls
 

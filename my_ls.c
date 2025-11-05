@@ -12,7 +12,6 @@ int main(int argc, char **argv)
 {
     if (argc == 1)
         empty_ls();
-    else {
+    else
         arg_ls(argv, argc);
-    }
 }

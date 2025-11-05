@@ -69,13 +69,15 @@ void lsla_flag(const char *dir)
     closedir(dp);
 }
 
-static const struct arg_list1 s1[6] = {
+static const struct arg_list1 s1[8] = {
     {108, lsl_flag},
     {97, lsa_flag},
     {205, lsla_flag},
     {49, ls1_flag},
     {65, lsa_upflag},
-    {82, lsr_flag}
+    {82, lsr_flag},
+    {179, lsra_flag},
+    {116, lst_flag}
 };
 void lsa_flag(const char *dir)
 {
@@ -141,7 +143,7 @@ void ls_flag(char *str, int *deca, const char *dir)
 {
     char *tmp = my_strncpy_nbr(str, 1);
 
-    if (*deca > 5) {
+    if (*deca > 7) {
         free(tmp);
         return;
     }

@@ -65,9 +65,9 @@ void empty_ls(void)
     closedir(dp);
 }
 
-void empty_ls2(void)
+void empty_ls2(const char *str)
 {
-    DIR *dp = opendir(".");
+    DIR *dp = opendir(str);
     struct dirent *dirp;
 
     while (1) {
@@ -81,13 +81,24 @@ void empty_ls2(void)
     closedir(dp);
 }
 
+static void handle_file_or_error(char *str, struct stat *fileStat)
+{
+    if (S_ISREG(fileStat->st_mode)) {
+        my_printf("%s\n", str);
+    } else {
+        perror("opendir");
+    }
+}
+
 void print_by_file(char *str)
 {
     DIR *dp = opendir(str);
     struct dirent *dirp;
+    struct stat fileStat;
 
+    stat(str, &fileStat);
     if (dp == NULL) {
-        perror("opendir");
+        handle_file_or_error(str, &fileStat);
         return;
     }
     while (1) {

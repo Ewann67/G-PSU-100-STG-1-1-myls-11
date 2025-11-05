@@ -45,6 +45,15 @@ int is_directory_path(char *str)
     return (str[len - 1] == '/');
 }
 
+int is_directory(char *path)
+{
+    struct stat fileStat;
+
+    if (stat(path, &fileStat) == -1)
+        return 0;
+    return S_ISDIR(fileStat.st_mode);
+}
+
 int process_directory_entry(const char *dir, const char *name,
     struct stat *fileStat)
 {

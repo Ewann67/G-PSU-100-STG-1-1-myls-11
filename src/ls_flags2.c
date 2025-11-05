@@ -63,12 +63,46 @@ void lsr_flag(const char *dir)
     char *path;
 
     my_printf(".:\n");
-    empty_ls2();
+    empty_ls2(dir);
     while (1) {
         dirp = readdir(dp);
         if (dirp == NULL)
             break;
         if (dirp->d_name[0] == '.')
+            continue;
+        path = build_path(dir, dirp->d_name);
+        directory_verif(path);
+    }
+    closedir(dp);
+}
+
+void lst_flag(const char *dir)
+{
+    char **arr = read_directory(dir);
+    struct stat fileStat;
+
+    if (arr == NULL)
+        return;
+    arr = put_in_order(arr, dir);
+    for (int i = 0; arr[i] != NULL; i++) {
+        my_printf("%s ", arr[i]);
+    }
+    my_putchar('\n');
+}
+
+void lsra_flag(const char *dir)
+{
+    DIR *dp = opendir(dir);
+    struct dirent *dirp;
+    char *path;
+
+    my_printf(".:\n");
+    lsa_upflag(dir);
+    while (1) {
+        dirp = readdir(dp);
+        if (dirp == NULL)
+            break;
+        if (my_strcmp(dirp->d_name, "..") == 1)
             continue;
         path = build_path(dir, dirp->d_name);
         directory_verif(path);
