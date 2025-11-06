@@ -33,7 +33,7 @@ void lsa_upflag(const char *dir)
     closedir(dp);
 }
 
-void directory_verif(const char *dir)
+static void directory_verif(const char *dir)
 {
     DIR *dp = opendir(dir);
     struct dirent *dirp;
@@ -107,4 +107,13 @@ void lsra_flag(const char *dir)
         directory_verif(path);
     }
     closedir(dp);
+}
+
+void lsd_flag(const char *dir)
+{
+    if (my_strcmp(dir, ".") == 1 || my_strcmp(dir, "./") == 1) {
+        my_printf("./\n");
+        return;
+    }
+    my_printf("%s ", dir);
 }

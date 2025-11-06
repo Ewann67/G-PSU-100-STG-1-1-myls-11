@@ -50,18 +50,34 @@ static void print_by_file_flag(char **str, int deca, int posflag)
     closedir(dp);
 }
 
+static int has_more_directories(char **str, int current_pos)
+{
+    for (int j = current_pos + 1; str[j] != NULL; j++) {
+        if (is_directory(str[j]))
+            return 1;
+    }
+    return 0;
+}
+
 static void print_directory_with_flag(char **str, int i,
     int should_print_name, int posflag)
 {
     if (should_print_name)
         my_printf("%s:\n", str[i]);
     print_by_file_flag(str, i, posflag);
-    if (str[i + 2] != NULL)
+    if (has_more_directories(str, i))
         my_putchar('\n');
 }
 
 static void process_with_flags(char **str, int posflag, int len, int mode)
 {
+    int deca = 0;
+    int detected_d_flag = 0;
+
+    for (int i = 1; str[i] != NULL; i++) {
+        if (my_strcmp(str[i], "-d") == 1)
+            detected_d_flag = 1;
+    }
     for (int i = 1; str[i] != NULL; i++) {
         if (is_directory(str[i])) {
             print_directory_with_flag(str, i, (len > 3 || mode == 1), posflag);
@@ -76,31 +92,6 @@ static void print_directory_no_flag(char **str, int i, int len, int mode)
     print_by_file(str[i]);
     if (str[i + 1] != NULL)
         my_putchar('\n');
-}
-
-static void copy_flag_chars(char *src, char *flag, int *deca)
-{
-    for (int j = 1; src[j] != '\0'; j++){
-        if (*deca >= 5)
-            break;
-        flag[*deca] = src[j];
-        *deca += 1;
-    }
-}
-
-static char *multiple_flags(char **str, int posflag)
-{
-    int deca = 1;
-    char *flag = malloc(sizeof(char) * 6);
-
-    flag[0] = '-';
-    flag[5] = '\0';
-    for (int i = 1; str[i] != NULL; i++) {
-        if (str[i][0] == '-') {
-            copy_flag_chars(str[i], flag, &deca);
-        }
-    }
-    return flag;
 }
 
 static void process_without_flags(char **str, int len, int mode)

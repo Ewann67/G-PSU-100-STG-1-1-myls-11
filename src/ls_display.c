@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include "my.h"
 #include "my_ls.h"
+#include <stdlib.h>
 
 void print_permissions(mode_t mode)
 {
@@ -34,6 +35,18 @@ void print_permissions(mode_t mode)
     my_putchar((mode & S_IXOTH) ? 'x' : '-');
 }
 
+static char *format_time(long int nbr)
+{
+    char *date;
+    char *format;
+
+    format = malloc(sizeof(char) * my_nbrlen(nbr) + 1);
+    date = my_ctime(nbr);
+    for (int i = 0; format[i] != '\0' || date[i] != '\0'; i++)
+        format[i] = date[i];
+    return format;
+}
+
 void print_long_entry(const char *name, const struct stat *st)
 {
     struct passwd *pwd = getpwuid(st->st_uid);
@@ -44,8 +57,9 @@ void print_long_entry(const char *name, const struct stat *st)
     my_printf(" %s %s", pwd ? pwd->pw_name : "unknown",
         grp ? grp->gr_name : "unknown");
     my_printf(" %d", st->st_size);
-    my_printf(" %s", my_ctime(st->st_mtime));
+    my_printf(" %s", format_time(st->st_mtime));
     my_printf(" %s\n", name);
+    free(format_time(st->st_mtime));
 }
 
 void empty_ls(void)
@@ -86,7 +100,7 @@ static void handle_file_or_error(char *str, struct stat *fileStat)
     if (S_ISREG(fileStat->st_mode)) {
         my_printf("%s\n", str);
     } else {
-        perror("opendir");
+        my_printf("ls: cannot access '%s': No such file or directory", str);
     }
 }
 

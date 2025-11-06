@@ -36,9 +36,12 @@ void lsa_upflag(const char *dir);
 void lsr_flag(const char *dir);
 void lst_flag(const char *dir);
 int dirp_cmpt(const char *dir);
+void lsd_flag(const char *dir);
 char **dirp_alloc(const char *dir);
 char **read_directory(const char *dir);
 long int time_stat(const char *dir, const char *name);
 char **put_in_order(char **argv, const char *dir);
+char *multiple_flags(char **str, int posflag);
+void ls1_flag(const char *dir);
 
 #endif

@@ -98,17 +98,26 @@ static int calculate_month(long int *nbr_day, int years)
     return mounth;
 }
 
+static char *format_day_alignment(char *date, long int nbr_day)
+{
+    if (my_nbrlen(nbr_day + 1) < 2) {
+        date = my_strcat(date, " ");
+    }
+    return date;
+}
+
 static char *format_date(int mounth, long int nbr_day, int hours, int minutes)
 {
-    char *date = malloc(sizeof(char) * 50);
+    char *date = malloc(sizeof(char) * 51);
     const char *months[12] = {
-        "jan.", "feb.", "mar.", "apr.", "may", "jun.",
-        "jul.", "aug.", "sep.", "oct.", "nov.", "dec."
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
     };
 
     date[0] = '\0';
     date = my_strcat(date, months[mounth]);
     date = my_strcat(date, "  ");
+    date = format_day_alignment(date, nbr_day);
     date = my_strcat(date, int_to_string(nbr_day + 1));
     date = my_strcat(date, " ");
     date = my_strcat(date, int_to_string(hours + 1));

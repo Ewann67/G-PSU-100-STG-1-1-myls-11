@@ -9,24 +9,8 @@
 #include <sys/stat.h>
 #include <dirent.h>
 #include <stdlib.h>
-#include "my.h"
-#include "my_ls.h"
-
-void ls1_flag(const char *dir)
-{
-    DIR *dp = opendir(dir);
-    struct dirent *dirp;
-
-    while (1) {
-        dirp = readdir(dp);
-        if (dirp == NULL)
-            break;
-        if (dirp->d_name[0] == '.')
-            continue;
-        my_printf("%s\n", dirp->d_name);
-    }
-    closedir(dp);
-}
+#include "../include/my.h"
+#include "../include/my_ls.h"
 
 static int total_size_blockla(const char *dir)
 {
@@ -69,7 +53,7 @@ void lsla_flag(const char *dir)
     closedir(dp);
 }
 
-static const struct arg_list1 s1[8] = {
+static const struct arg_list1 s1[9] = {
     {108, lsl_flag},
     {97, lsa_flag},
     {205, lsla_flag},
@@ -77,7 +61,8 @@ static const struct arg_list1 s1[8] = {
     {65, lsa_upflag},
     {82, lsr_flag},
     {179, lsra_flag},
-    {116, lst_flag}
+    {116, lst_flag},
+    {100, lsd_flag}
 };
 void lsa_flag(const char *dir)
 {
@@ -143,7 +128,7 @@ void ls_flag(char *str, int *deca, const char *dir)
 {
     char *tmp = my_strncpy_nbr(str, 1);
 
-    if (*deca > 7) {
+    if (*deca > 8) {
         free(tmp);
         return;
     }
@@ -156,4 +141,29 @@ void ls_flag(char *str, int *deca, const char *dir)
     free(tmp);
     *deca += 1;
     ls_flag(str, deca, dir);
+}
+
+static void copy_flag_chars(char *src, char *flag, int *deca)
+{
+    for (int j = 1; src[j] != '\0'; j++){
+        if (*deca >= 5)
+            break;
+        flag[*deca] = src[j];
+        *deca += 1;
+    }
+}
+
+char *multiple_flags(char **str, int posflag)
+{
+    int deca = 1;
+    char *flag = malloc(sizeof(char) * 6);
+
+    flag[0] = '-';
+    flag[5] = '\0';
+    for (int i = 1; str[i] != NULL; i++) {
+        if (str[i][0] == '-') {
+            copy_flag_chars(str[i], flag, &deca);
+        }
+    }
+    return flag;
 }
