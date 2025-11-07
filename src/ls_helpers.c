@@ -11,7 +11,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include "../include/my.h"
-#include "my_ls.h"
+#include "../include/my_ls.h"
 
 char *build_path(const char *dir, const char *name)
 {
@@ -66,5 +66,14 @@ int process_directory_entry(const char *dir, const char *name,
         return -1;
     }
     free(full);
+    return 0;
+}
+
+int tty_verif(char *str)
+{
+    if (my_strcmp(str, "/dev/tty") == 1){
+        my_printf("/dev/tty\n");
+        return 1;
+    }
     return 0;
 }

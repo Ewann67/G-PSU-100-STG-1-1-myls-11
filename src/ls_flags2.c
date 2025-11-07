@@ -20,16 +20,12 @@ void lsa_upflag(const char *dir)
     DIR *dp = opendir(dir);
     struct dirent *dirp;
 
-    while (1) {
-        dirp = readdir(dp);
-        if (dirp == NULL)
-            break;
+    for (dirp = readdir(dp); dirp != NULL; dirp = readdir(dp)) {
         if (my_strcmp(dirp->d_name, ".") == 1
             || my_strcmp(dirp->d_name, "..") == 1)
             continue;
-        my_printf("%s ", dirp->d_name);
+        my_printf("%s\n", dirp->d_name);
     }
-    my_putchar('\n');
     closedir(dp);
 }
 
@@ -89,6 +85,54 @@ void lst_flag(const char *dir)
     my_putchar('\n');
 }
 
+static void print_name(const char *name)
+{
+    DIR *dp = opendir(name);
+    struct dirent *dirp;
+
+    for (dirp = readdir(dp); dirp != NULL; dirp = readdir(dp))
+        my_printf("%s\n", dirp->d_name);
+    closedir(dp);
+}
+
+static void directory_verif2(const char *dir)
+{
+    DIR *dp = opendir(dir);
+    struct dirent *dirp;
+    char *path;
+
+    if (dp == NULL)
+        return;
+    my_printf("\n%s:\n", dir);
+    print_name(dir);
+    dp = opendir(dir);
+    if (dp == NULL)
+        return;
+    for (dirp = readdir(dp); dirp != NULL; dirp = readdir(dp)) {
+        if (my_strcmp(dirp->d_name, ".") == 1
+            || my_strcmp(dirp->d_name, "..") == 1)
+            continue;
+        path = build_path(dir, dirp->d_name);
+        directory_verif2(path);
+    }
+    closedir(dp);
+}
+
+static void lsa_flag2(const char *dir)
+{
+    DIR *dp = opendir(dir);
+    struct dirent *dirp = readdir(dp);
+
+    if (dp == NULL)
+        return;
+    while (dirp != NULL) {
+        my_printf("%s\n", dirp->d_name);
+        dirp = readdir(dp);
+    }
+    my_putchar('\n');
+    closedir(dp);
+}
+
 void lsra_flag(const char *dir)
 {
     DIR *dp = opendir(dir);
@@ -96,15 +140,13 @@ void lsra_flag(const char *dir)
     char *path;
 
     my_printf(".:\n");
-    lsa_upflag(dir);
-    while (1) {
-        dirp = readdir(dp);
-        if (dirp == NULL)
-            break;
-        if (my_strcmp(dirp->d_name, "..") == 1)
+    lsa_flag2(dir);
+    for (dirp = readdir(dp); dirp != NULL; dirp = readdir(dp)) {
+        if (my_strcmp(dirp->d_name, ".") == 1
+            || my_strcmp(dirp->d_name, "..") == 1)
             continue;
         path = build_path(dir, dirp->d_name);
-        directory_verif(path);
+        directory_verif2(path);
     }
     closedir(dp);
 }

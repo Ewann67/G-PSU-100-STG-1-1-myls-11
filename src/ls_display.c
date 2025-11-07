@@ -62,7 +62,7 @@ void print_long_entry(const char *name, const struct stat *st)
     free(format_time(st->st_mtime));
 }
 
-void empty_ls(void)
+int empty_ls(void)
 {
     DIR *dp = opendir(".");
     struct dirent *dirp;
@@ -77,6 +77,7 @@ void empty_ls(void)
     }
     my_putchar('\n');
     closedir(dp);
+    return 0;
 }
 
 void empty_ls2(const char *str)
@@ -95,12 +96,14 @@ void empty_ls2(const char *str)
     closedir(dp);
 }
 
-static void handle_file_or_error(char *str, struct stat *fileStat)
+static int handle_file_or_error(char *str, struct stat *fileStat)
 {
     if (S_ISREG(fileStat->st_mode)) {
         my_printf("%s\n", str);
+        return 0;
     } else {
-        my_printf("ls: cannot access '%s': No such file or directory", str);
+        my_printf("ls: cannot access '%s': No such file or directory\n", str);
+        return 84;
     }
 }
 
@@ -115,25 +118,24 @@ static const struct arg_list1 s1[9] = {
     {116, lst_flag},
     {190, lsrl_flag}
 };
-void print_by_file(char *str)
+int print_by_file(char *str)
 {
     DIR *dp = opendir(str);
     struct dirent *dirp;
     struct stat fileStat;
 
+    if (tty_verif(str))
+        return 0;
     stat(str, &fileStat);
     if (dp == NULL) {
-        handle_file_or_error(str, &fileStat);
-        return;
+        return handle_file_or_error(str, &fileStat);
     }
-    while (1) {
-        dirp = readdir(dp);
-        if (dirp == NULL)
-            break;
+    for (dirp = readdir(dp); dirp != NULL; dirp = readdir(dp)) {
         if (dirp->d_name[0] == '.')
             continue;
         my_printf("%s ", dirp->d_name);
     }
     my_putchar('\n');
     closedir(dp);
+    return 0;
 }

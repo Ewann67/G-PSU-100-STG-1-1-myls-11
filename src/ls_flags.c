@@ -125,23 +125,24 @@ void lsl_flag(const char *dir)
     closedir(dp);
 }
 
-void ls_flag(char *str, int *deca, const char *dir)
+int ls_flag(char *str, int *deca, const char *dir)
 {
     char *tmp = my_strncpy_nbr(str, 1);
 
     if (*deca > 9) {
+        my_printf("ls: invalid option -- '%s'\n", tmp);
         free(tmp);
-        return;
+        return 84;
     }
     if (s1[*deca].arg == my_str_in_ascii(tmp)) {
         s1[*deca].pf(dir);
         free(tmp);
         *deca = 2;
-        return;
+        return 0;
     }
     free(tmp);
     *deca += 1;
-    ls_flag(str, deca, dir);
+    return ls_flag(str, deca, dir);
 }
 
 static void copy_flag_chars(char *src, char *flag, int *deca)

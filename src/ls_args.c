@@ -87,7 +87,7 @@ static void process_with_flags(char **str, int posflag, int len, int mode)
 
 static void print_directory_no_flag(char **str, int i, int len, int mode)
 {
-    if (len > 3 || mode == 1)
+    if (len > 3 || mode == 1 && my_strcmp(str[i], "/dev/tty") != 1)
         my_printf("%s:\n", str[i]);
     print_by_file(str[i]);
     if (str[i + 1] != NULL)
@@ -125,20 +125,21 @@ static int find_and_process_directory(char **str)
     return 1;
 }
 
-void arg_ls(char **str, int argc)
+int arg_ls(char **str, int argc)
 {
     int deca = 0;
+    int pos = 0;
 
     if (argc > 2) {
         if (find_and_process_directory(str))
-            return;
+            return 0;
     }
     if (argc > 1 && str[1][0] == '-')
-        ls_flag(str[1], &deca, ".");
+        return ls_flag(str[1], &deca, ".");
     else {
-        if (argc > 1)
-            print_by_file(str[1]);
-        else
-            empty_ls();
+        if (argc > 1) {
+            return print_by_file(str[1]);
+        } else
+            return empty_ls();
     }
 }

@@ -11,7 +11,7 @@
 int main(int argc, char **argv)
 {
     if (argc == 1)
-        empty_ls();
+        return empty_ls();
     else
-        arg_ls(argv, argc);
+        return arg_ls(argv, argc);
 }
