@@ -43,5 +43,6 @@ long int time_stat(const char *dir, const char *name);
 char **put_in_order(char **argv, const char *dir);
 char *multiple_flags(char **str, int posflag);
 void ls1_flag(const char *dir);
+void lsrl_flag(const char *dir);
 
 #endif

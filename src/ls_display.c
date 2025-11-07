@@ -12,8 +12,8 @@
 #include <sys/stat.h>
 #include <dirent.h>
 #include <stdio.h>
-#include "my.h"
-#include "my_ls.h"
+#include "../include/my.h"
+#include "../include/my_ls.h"
 #include <stdlib.h>
 
 void print_permissions(mode_t mode)
@@ -104,7 +104,7 @@ static void handle_file_or_error(char *str, struct stat *fileStat)
     }
 }
 
-static const struct arg_list1 s1[8] = {
+static const struct arg_list1 s1[9] = {
     {108, lsl_flag},
     {97, lsa_flag},
     {205, lsla_flag},
@@ -112,7 +112,8 @@ static const struct arg_list1 s1[8] = {
     {65, lsa_upflag},
     {82, lsr_flag},
     {179, lsra_flag},
-    {116, lst_flag}
+    {116, lst_flag},
+    {190, lsrl_flag}
 };
 void print_by_file(char *str)
 {
